@@ -1,0 +1,2510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AUTORA | Luxury Motors</title>
+
+    <style>
+      :root {
+        --black: #070709;
+        --wine: #f4b429;
+        --gold: #f4b429;
+        --light: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--black);
+        color: var(--light);
+        font-family: Arial, sans-serif;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      /* NAVIGATION */
+
+      header {
+        background: #000;
+        border-bottom: 2px solid #d6a94f;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        height: 60px;
+        box-sizing: border-box;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      header::before,
+      header::after {
+        display: none !important;
+        content: none !important;
+      }
+
+      nav {
+        max-width: 1250px;
+        height: 58px;
+        margin: auto;
+        padding: 0 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 10px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .logo img {
+        display: block;
+        width: 100px;
+        height: 85px;
+        object-fit: contain;
+      }
+
+      .logo span {
+        color: #e5e7eb;
+      }
+
+      nav ul {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        list-style: none;
+        margin-left: auto;
+        margin-right: 15px;
+        flex-wrap: nowrap;
+      }
+
+      nav ul a {
+        font-size: 13px;
+        color: #e5e7eb;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: 0.3s;
+      }
+
+      nav ul a:hover {
+        color: var(--gold);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .nav-btn {
+        background: linear-gradient(135deg, #d6a94f, #f4ce78);
+        color: #101010;
+        padding: 10px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        line-height: 1;
+        white-space: nowrap;
+        font-weight: bold;
+        border: 1px solid #d6a94f;
+        transition: 0.3s;
+      }
+
+      .nav-btn:hover {
+        background: #fff;
+        color: #000;
+        transform: translateY(-3px);
+      }
+
+      .login-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 12px;
+        background: #0c0c0c;
+        color: white;
+        border: 1px solid #d6a94f;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        white-space: nowrap;
+        transition: 0.3s ease;
+      }
+
+      .login-btn:hover {
+        background: #d6a94f;
+        color: #101010;
+        transform: translateY(-3px);
+      }
+
+      /* HERO */
+
+      .hero {
+        min-height: 620px;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.18)),
+          url("https://images.nightcafe.studio/jobs/VXQhwxHotqWGXaZp6tQX/VXQhwxHotqWGXaZp6tQX--1--b4gsp.jpg?tr=w-1600,c-at_max")
+            center/cover;
+        display: flex;
+        align-items: center;
+        padding: 8%;
+      }
+
+      .hero-content {
+        max-width: 650px;
+      }
+
+      .hero small {
+        color: var(--gold);
+        letter-spacing: 5px;
+      }
+
+      .hero h1 {
+        font-size: clamp(45px, 7vw, 85px);
+        line-height: 1.05;
+        margin: 20px 0;
+      }
+
+      .hero h1 span {
+        color: var(--gold);
+      }
+
+      .hero p {
+        color: #ddd;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      .gold-btn {
+        display: inline-block;
+        background: var(--gold);
+        color: #000;
+        padding: 15px 28px;
+        border: none;
+        font-weight: bold;
+        border-radius: 3px;
+        transition: 0.3s;
+      }
+
+      .gold-btn:hover {
+        background: #e5e7eb;
+        color: #000;
+      }
+
+      /* GENERAL */
+
+      section {
+        padding: 85px 7%;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 45px;
+      }
+
+      .section-heading small {
+        color: var(--gold);
+        letter-spacing: 4px;
+      }
+
+      .section-heading h2 {
+        font-size: 36px;
+        margin-top: 12px;
+      }
+
+      .section-heading p {
+        color: #aaa;
+        margin-top: 12px;
+      }
+
+      .line {
+        width: 65px;
+        height: 3px;
+        background: var(--gold);
+        margin: 18px auto;
+      }
+
+      /* SERVICES */
+
+      .services {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .service-card {
+        background: #070709;
+        padding: 20px 15px;
+        border-bottom: 3px solid var(--gold);
+        transition: 0.3s;
+        border-radius: 10px;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .service-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        display: block;
+      }
+
+      .service-card h3 {
+        color: var(--gold);
+        margin: 20px 0 12px;
+        font-size: 17px;
+      }
+
+      .service-card p {
+        line-height: 1.7;
+        color: #aaa;
+        font-size: 13px;
+      }
+
+      .service-card:hover {
+        transform: translateY(-8px);
+        border-color: #e5e7eb;
+      }
+
+      .service-card .symbol {
+        font-size: 25px;
+        color: var(--gold);
+      }
+
+      /* BRANDS */
+
+      .brand-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 0 20px;
+      }
+
+      .brand-card {
+        background: #070709;
+        border: 1px solid #c0a062;
+        border-radius: 12px;
+        height: 155px;
+        padding: 15px 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .brand-card img {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+        margin-bottom: 8px;
+      }
+
+      .brand-card h3 {
+        color: white;
+        font-size: 14px;
+        margin: 4px 0;
+      }
+
+      .brand-card p {
+        color: #bbb;
+        font-size: 11px;
+        margin: 3px 0;
+      }
+
+      .brand-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--gold);
+        box-shadow: 0 5px 15px rgba(192, 160, 98, 0.2);
+      }
+
+      /* CARS */
+      #cars {
+        padding-top: 15px;
+      }
+      .car-tools {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 40px;
+      }
+
+      .filter-btn {
+        background: #070709;
+        border: 1px solid var(--gold);
+        color: white;
+        padding: 11px 20px;
+        border-radius: 3px;
+      }
+
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: var(--gold);
+        color: #000;
+      }
+
+      .car-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .car-card {
+        background: #070709;
+        border: 1px solid #000;
+        overflow: hidden;
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .car-card:hover {
+        transform: translateY(-7px);
+        border-color: var(--gold);
+      }
+
+      .car-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+      }
+
+      .car-info {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .car-info small {
+        color: var(--gold);
+      }
+
+      .car-info h3 {
+        margin: 10px 0;
+        font-size: 18px;
+      }
+
+      .car-info p {
+        color: #aaa;
+        font-size: 13px;
+        margin-bottom: 15px;
+      }
+
+      .price {
+        color: var(--gold);
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .old-price {
+        color: #999;
+        text-decoration: line-through;
+        font-size: 13px;
+        margin-right: 8px;
+      }
+
+      .card-btn {
+        background: var(--gold);
+        color: #000;
+        border: none;
+        padding: 10px 15px;
+        width: 100%;
+        border-radius: 3px;
+        margin-top: auto;
+        font-weight: bold;
+      }
+
+      .card-btn:hover {
+        background: #e5e7eb;
+        color: #000;
+      }
+
+      /* SPECIAL OFFERS */
+
+      .offers {
+        background: linear-gradient(120deg, #000, #000);
+        padding: 50px 20px;
+        text-align: center;
+      }
+
+      .offer-banner {
+        max-width: 650px;
+        margin: auto;
+        padding: 35px 25px;
+        background: #070709;
+        border: 1px solid var(--gold);
+        border-radius: 8px;
+      }
+
+      .offer-banner small {
+        color: var(--gold);
+        letter-spacing: 3px;
+      }
+
+      .offer-banner h2 {
+        color: var(--gold);
+        font-size: 42px;
+        margin: 15px 0;
+      }
+
+      .offer-banner p {
+        color: #ddd;
+        line-height: 1.7;
+      }
+
+      #specialCars {
+        background: #000;
+        padding: 45px 5%;
+      }
+
+      #specialCars .car-card {
+        padding: 10px;
+        min-height: 0;
+        min-width: 0;
+        background: #070709;
+        overflow: hidden;
+        border: 1px solid #444;
+        border-radius: 6px;
+      }
+
+      #specialCars .car-card img {
+        height: 150px;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      #specialCars .car-card h3 {
+        font-size: 13px;
+        margin: 8px 0;
+      }
+
+      #specialCars .car-card p {
+        font-size: 13px;
+        margin: 5px 0;
+      }
+
+      #specialCars .car-card button {
+        padding: 7px 12px;
+        font-size: 12px;
+      }
+
+      #specialCars .section-heading {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      #specialCars .section-heading small {
+        color: var(--gold);
+        letter-spacing: 2px;
+      }
+
+      #specialCars .section-heading h2 {
+        color: white;
+        font-size: 30px;
+      }
+
+      #specialCars .section-heading p {
+        color: #bbb;
+      }
+
+      #specialCars .line {
+        width: 60px;
+        height: 3px;
+        background: var(--gold);
+        margin: 15px auto;
+      }
+
+      #specialCars .car-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      /* PAYMENT CALCULATOR */
+
+      .payment-calculator {
+        padding: 70px 8%;
+        background: #111;
+        color: white;
+        text-align: center;
+      }
+
+      .payment-calculator h2 {
+        color: #d4af37;
+        font-size: 30px;
+        letter-spacing: 2px;
+      }
+
+      .payment-calculator > p {
+        color: #ccc;
+        margin-bottom: 30px;
+      }
+
+      .calculator-box {
+        max-width: 550px;
+        margin: auto;
+        padding: 35px;
+        background: #1c191a;
+        border: 1px solid #d4af37;
+        border-radius: 12px;
+        text-align: left;
+      }
+
+      .calculator-box label {
+        display: block;
+        margin: 15px 0 8px;
+        color: #d4af37;
+      }
+
+      .calculator-box input,
+      .calculator-box select {
+        width: 100%;
+        padding: 13px;
+        background: #292526;
+        color: white;
+        border: 1px solid #555;
+        border-radius: 6px;
+        outline: none;
+      }
+
+      .calculator-box button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 14px;
+        background: #d4af37;
+        color: #111;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+
+      .calculator-box button:hover {
+        background: white;
+      }
+
+      #paymentResult {
+        margin-top: 25px;
+        padding: 18px;
+        background: #292526;
+        color: #d4af37;
+        border-radius: 8px;
+        line-height: 2;
+      }
+
+      /* VIRTUAL SHOWROOM */
+
+      .virtual-showroom {
+        min-height: 650px;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.35)),
+          url("images/showroom.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        padding: 35px 8%;
+        position: relative;
+        border-bottom: 2px solid #c9a44c;
+        margin-top: -80px;
+      }
+
+      .showroom-overlay {
+        max-width: 550px;
+        transform: translateY(-70px);
+      }
+
+      .showroom-tag {
+        color: #d4af62;
+        letter-spacing: 4px;
+        font-size: 11px;
+        font-weight: bold;
+      }
+
+      .showroom-overlay h1 {
+        color: white;
+        font-size: clamp(30px, 5vw, 55px);
+        line-height: 1.1;
+        margin: 18px 0;
+        letter-spacing: 1px;
+      }
+
+      .showroom-overlay h1 span {
+        color: #d4af62;
+      }
+
+      .showroom-overlay p {
+        color: #eee;
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 420px;
+        margin-bottom: 25px;
+      }
+
+      .showroom-btn {
+        display: inline-block;
+        background: #c9a44c;
+        color: #080808;
+        padding: 12px 22px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 12px;
+        letter-spacing: 1px;
+        transition: 0.3s;
+      }
+
+      .showroom-btn:hover {
+        background: white;
+        transform: translateY(-4px);
+      }
+
+      /* COLLECTION */
+
+      .showroom-collection {
+        background: #080808;
+        padding: 10px 7%;
+        color: white;
+      }
+
+      .collection-heading {
+        text-align: center;
+        margin-bottom: 25px;
+        transform: translateY(-30px);
+      }
+
+      .collection-heading span {
+        color: #d4af62;
+        letter-spacing: 4px;
+        font-size: 12px;
+      }
+
+      .collection-heading h2 {
+        font-size: 34px;
+        margin: 18px 0;
+        color: white;
+      }
+
+      .collection-heading p {
+        color: #aaa;
+      }
+
+      .luxury-cars {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .luxury-car {
+        background: #151515;
+        border: 1px solid #40351f;
+        overflow: hidden;
+        transition: 0.4s;
+      }
+
+      .luxury-car:hover {
+        transform: translateY(-8px);
+        border-color: #d4af62;
+        box-shadow: 0 15px 35px rgba(201, 164, 76, 0.15);
+      }
+
+      .luxury-car img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .luxury-car .car-info {
+        padding: 25px;
+      }
+
+      .luxury-car .car-info h3 {
+        color: #d4af62;
+        letter-spacing: 2px;
+      }
+
+      .luxury-car .car-info p {
+        color: #ccc;
+        font-size: 14px;
+        margin: 15px 0 22px;
+      }
+
+      .luxury-car .car-info a {
+        color: white;
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: 2px;
+        border-bottom: 1px solid #d4af62;
+        padding-bottom: 6px;
+      }
+
+      .showroom-footer {
+        text-align: center;
+        margin-top: 15px;
+        padding: 15px 20px;
+        border-top: 1px solid #c9a44c;
+      }
+
+      .showroom-footer h2 {
+        color: #d4af62;
+        font-size: 30px;
+      }
+
+      .showroom-footer p {
+        color: #ccc;
+        margin: 18px 0 30px;
+      }
+
+      .showroom-footer a {
+        display: inline-block;
+        padding: 14px 28px;
+        background: #c9a44c;
+        color: black;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      /* RENTAL */
+
+      .rental {
+        background: #070709;
+      }
+
+      .rental-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 35px;
+        align-items: center;
+      }
+
+      .rental-content img {
+        width: 100%;
+        border-radius: 5px;
+      }
+
+      .rental-content h2 {
+        font-size: 35px;
+        margin-bottom: 20px;
+      }
+
+      .rental-content p {
+        color: #aaa;
+        line-height: 1.9;
+        margin-bottom: 25px;
+      }
+
+      /* HANDOVER */
+
+      .handover-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+
+      .handover-card {
+        background: #070709;
+        overflow: hidden;
+      }
+
+      .handover-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+      }
+
+      .handover-card div {
+        padding: 20px;
+      }
+
+      .handover-card h3 {
+        color: var(--gold);
+        margin-bottom: 10px;
+      }
+
+      .handover-card p {
+        color: #aaa;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      /* ABOUT AUTORA */
+
+      .about-section {
+        background: #080808;
+        color: #fff;
+        padding: 0 7% 35px;
+        margin-top: -30px;
+      }
+
+      .about-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 55px;
+        max-width: 1250px;
+        margin: auto;
+      }
+
+      .about-image {
+        position: relative;
+      }
+
+      .about-image img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border: 3px solid #c9a646;
+        border-radius: 10px;
+      }
+
+      .image-label {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 15px 25px;
+        border-left: 3px solid #d4af37;
+      }
+
+      .image-label h3 {
+        color: #d4af37;
+        letter-spacing: 4px;
+        margin: 0;
+      }
+
+      .image-label p {
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-bottom: 0;
+      }
+
+      .about-tag {
+        color: #d4af37;
+        letter-spacing: 4px;
+        font-size: 13px;
+      }
+
+      .about-content h2 {
+        font-size: 38px;
+        line-height: 1.3;
+        margin: 20px 0;
+      }
+
+      .about-content h2 span {
+        color: #d4af37;
+      }
+
+      .about-content > p {
+        color: #ccc;
+        line-height: 1.9;
+        font-size: 14px;
+        margin-bottom: 18px;
+      }
+
+      .about-features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin: 30px 0;
+      }
+
+      .about-features div {
+        border-top: 1px solid #c9a646;
+        padding-top: 12px;
+      }
+
+      .about-features h3 {
+        color: #d4af37;
+        font-size: 25px;
+      }
+
+      .about-features p {
+        color: #ddd;
+        font-size: 12px;
+      }
+
+      .about-btn {
+        display: inline-block;
+        background: #d4af37;
+        color: #080808;
+        padding: 14px 25px;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 3px;
+        transition: 0.3s;
+      }
+
+      .about-btn:hover {
+        background: white;
+      }
+
+      /* TEAM */
+
+      #team {
+        background: #000;
+        padding: 60px 7%;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        max-width: 850px;
+        margin: auto;
+      }
+
+      .team-card {
+        background: var(--gold);
+        text-align: center;
+        border-radius: 10px;
+        overflow: hidden;
+        padding-bottom: 15px;
+      }
+
+      .team-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .team-card h3 {
+        color: #000;
+        font-size: 13px;
+        margin: 12px 5px 6px;
+      }
+
+      .team-card p {
+        color: #333;
+        font-size: 12px;
+        padding-bottom: 5px;
+      }
+
+      /* TESTIMONIALS */
+
+      .testimonials {
+        padding: 70px 8%;
+        text-align: center;
+        background: #111;
+        color: white;
+      }
+
+      .testimonials h2 {
+        color: #f5c15d;
+        font-size: 32px;
+      }
+
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-top: 35px;
+      }
+
+      .review-card {
+        background: #1c191a;
+        padding: 25px;
+        border: 1px solid #c99b45;
+        border-radius: 10px;
+      }
+
+      .review-card h3 {
+        color: #f5c15d;
+      }
+
+      /* CONTACT US */
+
+      .contact-section {
+        background: #000;
+        padding: 75px 7%;
+        color: white;
+      }
+
+      .contact-heading {
+        text-align: center;
+        max-width: 650px;
+        margin: 0 auto 45px;
+      }
+
+      .contact-heading small {
+        color: var(--gold);
+        letter-spacing: 4px;
+      }
+
+      .contact-heading h2 {
+        color: white;
+        font-size: 38px;
+        letter-spacing: 3px;
+        margin: 15px 0;
+      }
+
+      .contact-line {
+        width: 75px;
+        height: 3px;
+        background: var(--gold);
+        margin: 15px auto;
+      }
+
+      .contact-heading p {
+        color: #ccc;
+        line-height: 1.8;
+      }
+
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 35px;
+        max-width: 1100px;
+        margin: auto;
+      }
+
+      .contact-info,
+      .contact-form {
+        background: #070709;
+        padding: 30px;
+        border: 1px solid var(--gold);
+        border-radius: 10px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .contact-info h3,
+      .contact-form h3 {
+        color: var(--gold);
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .contact-description {
+        color: #bbb;
+        line-height: 1.8;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 22px 0;
+        padding: 12px;
+        background: #000;
+        border-radius: 8px;
+        border-left: 3px solid var(--gold);
+        transition: 0.3s;
+      }
+
+      .contact-item:hover {
+        transform: translateX(5px);
+        background: #000;
+      }
+
+      .contact-item span {
+        font-size: 25px;
+      }
+
+      .contact-item h4 {
+        color: var(--gold);
+        margin-bottom: 7px;
+      }
+
+      .contact-item p {
+        color: #e5e7eb;
+        line-height: 1.7;
+        font-size: 14px;
+      }
+
+      .whatsapp-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 13px 20px;
+        background: var(--gold);
+        color: #000;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+
+      .whatsapp-btn:hover {
+        background: #e5e7eb;
+        color: #000;
+      }
+
+      /* CONTACT FORM */
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 15px;
+        background: #000;
+        border: 1px solid #444;
+        border-radius: 5px;
+        color: white;
+        outline: none;
+        font-family: Arial, sans-serif;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        border-color: var(--gold);
+      }
+
+      .contact-form button {
+        width: 100%;
+        padding: 15px;
+        background: var(--gold);
+        color: #000;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .contact-form button:hover {
+        background: #e5e7eb;
+        color: #000;
+      }
+
+      #formMessage {
+        color: var(--gold);
+        margin-top: 15px;
+      }
+
+      /* FOOTER */
+
+      footer {
+        background: #000;
+        padding: 35px 7%;
+        text-align: center;
+        border-top: 2px solid var(--gold);
+      }
+
+      footer h2 {
+        color: var(--gold);
+        letter-spacing: 4px;
+      }
+
+      footer p {
+        color: #aaa;
+        font-size: 13px;
+        margin-top: 12px;
+      }
+
+      /* CAR DETAILS MODAL */
+
+      .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.88);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      .modal-content {
+        background: #070709;
+        border: 1px solid var(--gold);
+        width: 100%;
+        max-width: 700px;
+        padding: 25px;
+        position: relative;
+        margin: auto;
+      }
+
+      .modal-content img {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+      }
+
+      .modal-content h2 {
+        color: var(--gold);
+        margin: 18px 0;
+      }
+
+      .modal-content p {
+        color: #ccc;
+        line-height: 1.9;
+        margin: 8px 0;
+      }
+
+      .close {
+        position: absolute;
+        right: 15px;
+        top: 10px;
+        font-size: 30px;
+        background: none;
+        border: none;
+        color: var(--gold);
+      }
+
+      .modal-price {
+        font-size: 25px;
+        color: var(--gold);
+        font-weight: bold;
+        margin: 20px 0;
+      }
+
+      /* LOGIN POPUP */
+
+      .login-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .login-overlay.active {
+        display: flex;
+      }
+
+      .login-box {
+        background: #111;
+        border: 1px solid #d4af62;
+        width: 100%;
+        max-width: 380px;
+        padding: 40px 30px;
+        position: relative;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(212, 175, 98, 0.15);
+      }
+
+      .login-box h2 {
+        color: white;
+        font-size: 30px;
+        letter-spacing: 3px;
+      }
+
+      .login-box h2 span {
+        color: #d4af62;
+      }
+
+      .login-box h3 {
+        color: white;
+        margin-top: 20px;
+        font-size: 23px;
+      }
+
+      .login-box p {
+        color: #aaa;
+        font-size: 13px;
+        margin: 12px 0 25px;
+      }
+
+      .login-box label {
+        display: block;
+        color: #d4af62;
+        text-align: left;
+        margin: 15px 0 8px;
+        font-size: 13px;
+      }
+
+      .login-box input {
+        width: 100%;
+        padding: 13px;
+        background: #202020;
+        border: 1px solid #444;
+        color: white;
+        outline: none;
+        border-radius: 5px;
+      }
+
+      .login-box input:focus {
+        border-color: #d4af62;
+      }
+
+      .login-submit {
+        width: 100%;
+        padding: 14px;
+        margin-top: 25px;
+        background: #d4af62;
+        color: #080808;
+        border: none;
+        font-weight: bold;
+        letter-spacing: 2px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      .login-submit:hover {
+        background: white;
+      }
+
+      .close-login {
+        position: absolute;
+        right: 15px;
+        top: 10px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 30px;
+        cursor: pointer;
+      }
+
+      .signup-text a {
+        color: #d4af62;
+        text-decoration: none;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 1100px) {
+        header {
+          height: auto;
+          min-height: 60px;
+        }
+
+        header nav {
+          height: auto;
+          min-height: 60px;
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 8px 12px;
+        }
+
+        nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+          margin: 5px auto;
+        }
+
+        .nav-actions {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .virtual-showroom {
+          min-height: 450px;
+          padding: 0 7% 35px;
+          margin-top: -80px;
+        }
+
+        .luxury-cars {
+          grid-template-columns: 1fr;
+        }
+
+        .collection-heading h2 {
+          font-size: 25px;
+        }
+
+        .about-container {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .about-image img {
+          height: 300px;
+        }
+
+        .about-content h2 {
+          font-size: 29px;
+        }
+
+        .services {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .brand-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        #specialCars .car-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        #specialCars .car-card img {
+          height: 115px;
+        }
+
+        .showroom-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .handover-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .team-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 8px;
+        }
+
+        .team-card img {
+          height: 100px;
+        }
+
+        .team-card h3 {
+          font-size: 10px;
+        }
+
+        .contact-section {
+          padding: 50px 5%;
+        }
+
+        .contact-heading h2 {
+          font-size: 29px;
+        }
+
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-info,
+        .contact-form {
+          padding: 22px;
+        }
+
+        .hero {
+          min-height: 520px;
+        }
+
+        .review-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .services {
+          grid-template-columns: 1fr;
+        }
+
+        .brand-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        nav ul {
+          gap: 9px;
+        }
+
+        nav ul a {
+          font-size: 12px;
+        }
+
+        .logo img {
+          width: 55px;
+          height: 45px;
+        }
+      }
+
+      /* MOBILE IMAGE AND LAYOUT FIX */
+
+      html,
+      body {
+        width: 100%;
+        overflow-x: hidden;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      @media (max-width: 600px) {
+        header nav {
+          flex-direction: column;
+          padding: 10px;
+          gap: 12px;
+        }
+
+        nav ul {
+          justify-content: center;
+          gap: 12px;
+          margin: 5px 0;
+        }
+
+        nav ul a {
+          font-size: 11px;
+        }
+
+        .nav-actions {
+          justify-content: center;
+        }
+
+        .hero {
+          min-height: 500px;
+          padding: 35px 6%;
+          background-position: center;
+        }
+
+        .car-grid,
+        #specialCars .car-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .luxury-cars {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .luxury-car img {
+          height: 200px;
+        }
+
+        .services {
+          grid-template-columns: 1fr;
+        }
+
+        .brand-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .team-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .contact-container,
+        .about-container {
+          grid-template-columns: 1fr;
+        }
+
+        .car-card img {
+          height: 120px;
+          object-fit: cover;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+
+    <header>
+      <nav>
+        <!-- LOGO -->
+        <a href="#home" class="logo">
+          <img src="logadii sabtida 222.jpeg" alt="AUTORA Motors Logo" />
+        </a>
+
+        <!-- MENU -->
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#brands">Brands</a></li>
+          <li><a href="#cars">Cars</a></li>
+          <li><a href="#showrooms">Showrooms</a></li>
+          <li><a href="#rental">Rental</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- BUTTONS -->
+        <div class="nav-actions">
+          <a href="#contact" class="nav-btn">♧ Get in Touch →</a>
+          <a href="#login" class="login-btn">♙ LOG IN</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <small>WELCOME TO AUTORA MOTORS</small>
+        <h1>DRIVE YOUR <span>DREAM.</span></h1>
+        <p>
+          Discover exceptional luxury vehicles, premium automotive services and
+          an unforgettable driving experience. Your journey begins with AUTORA.
+        </p>
+        <a href="#cars" class="gold-btn">EXPLORE OUR CARS</a>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section id="services">
+      <div class="section-heading">
+        <small>WHAT WE OFFER</small>
+        <h2>Our Services</h2>
+        <div class="line"></div>
+        <p>Premium automotive solutions under one roof.</p>
+      </div>
+
+      <div class="services">
+        <div class="service-card">
+          <img
+            src="luxery car sales.webp"
+            alt="car sales"
+            class="service-img"
+          />
+          <h3>Car Sales</h3>
+          <p>Discover and purchase luxury vehicles from our collection.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="rental su.jpeg" alt="car Rental" class="service-img" />
+          <h3>Car Rental</h3>
+          <p>Enjoy premium vehicles for your special journeys.</p>
+        </div>
+
+        <div class="service-card">
+          <img
+            src="geuine spare.png"
+            alt="Gemuine Spare Parts"
+            class="service-img"
+          />
+          <h3>Genuine Spare Parts</h3>
+          <p>find high-quality genuine spare parts for your vehicle</p>
+        </div>
+
+        <div class="service-card">
+          <img
+            src="rapayr.webp"
+            alt="Automotive Manitanance"
+            class="service-img"
+          />
+          <h3>Automotive</h3>
+          <p>
+            keep your vehicle in perfect condition with our professional
+            maintenance service
+          </p>
+        </div>
+
+        <div class="service-card">
+          <img src="trade in.jpeg" alt="Trade in" class="service-img" />
+          <h3>Trade-In</h3>
+          <p>Exchange your current vehicle for another luxury car.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="test drive.jpg" alt="Test drive" class="service-img" />
+          <h3>Test Drive</h3>
+          <p>Book a test drive and experience your dream vehicle.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANDS -->
+
+    <section class="brands" id="brands">
+      <div class="section-heading">
+        <small>WORLD CLASS AUTOMOTIVE</small>
+        <h2>Explore Our Brands</h2>
+        <div class="line"></div>
+        <p>Select a brand to explore its available vehicles.</p>
+      </div>
+
+      <div class="brand-grid">
+        <div class="brand-card" onclick="filterCars('Mercedes')">
+          <img src="merca logo.webp" alt="mercades-Benz" />
+          <h3>MERCEDES-BENZ</h3>
+          <p>Luxury & Performance</p>
+        </div>
+
+        <div class="brand-card" onclick="filterCars('BMW')">
+          <img src="BMW-Logo.png" alt="BMW" />
+          <h3>BMW</h3>
+          <p>Sheer Driving Pleasure</p>
+        </div>
+
+        <div class="brand-card" onclick="filterCars('Porsche')">
+          <img src="Porsche-Logo.png" alt="Porsche" />
+          <h3>PORSCHE</h3>
+          <p>Sport & Innovation</p>
+        </div>
+
+        <div class="brand-card" onclick="filterCars('Lamborghini')">
+          <img src="lam.jpg" alt="Lamborghini" />
+          <h3>LAMBORGHINI</h3>
+          <p>Beyond the Ordinary</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARS -->
+
+    <section id="cars">
+      <div class="section-heading">
+        <small>OUR COLLECTION</small>
+        <h2>Discover Our Cars</h2>
+        <div class="line"></div>
+        <p>Choose your favorite vehicle and explore its details.</p>
+      </div>
+
+      <div class="car-tools">
+        <button class="filter-btn active" onclick="filterCars('All', this)">
+          All Cars
+        </button>
+        <button class="filter-btn" onclick="filterCars('Mercedes', this)">
+          Mercedes
+        </button>
+        <button class="filter-btn" onclick="filterCars('BMW', this)">
+          BMW
+        </button>
+        <button class="filter-btn" onclick="filterCars('Porsche', this)">
+          Porsche
+        </button>
+        <button class="filter-btn" onclick="filterCars('Lamborghini', this)">
+          Lamborghini
+        </button>
+      </div>
+
+      <div class="car-grid" id="carGrid"></div>
+    </section>
+
+    <!-- SPECIAL OFFERS -->
+
+    <section class="offers" id="offers">
+      <div class="offer-banner">
+        <small>END OF YEAR SPECIAL</small>
+        <h2>20% OFF</h2>
+        <p>
+          Celebrate the end of the year with exclusive discounts on our selected
+          luxury vehicles. Discover your dream car at a special price.
+        </p>
+        <a href="#specialCars" class="gold-btn">VIEW SPECIAL OFFERS</a>
+      </div>
+    </section>
+
+    <section id="specialCars">
+      <div class="section-heading">
+        <small>LIMITED TIME DEALS</small>
+        <h2>Special Offers</h2>
+        <div class="line"></div>
+        <p>Enjoy 20% discount on every vehicle displayed here.</p>
+      </div>
+      <div class="car-grid" id="offerGrid"></div>
+    </section>
+
+    <!-- CAR PAYMENT CALCULATOR -->
+
+    <section class="payment-calculator" id="calculator">
+      <h2>CAR PAYMENT CALCULATOR</h2>
+      <p>Plan your dream car with AUTORA</p>
+
+      <div class="calculator-box">
+        <label>Select Car Brand</label>
+        <select id="carBrand">
+          <option value="">Choose Brand</option>
+          <option>Toyota</option>
+          <option>Mercedes-Benz</option>
+          <option>BMW</option>
+          <option>Range Rover</option>
+          <option>Lexus</option>
+          <option>Rolls-Royce</option>
+          <option>Ferrari</option>
+          <option>Lamborghini</option>
+          <option>Porsche</option>
+          <option>Audi</option>
+        </select>
+
+        <label>Car Price ($)</label>
+        <input type="number" id="carPrice" placeholder="Enter car price" />
+
+        <label>Down Payment ($)</label>
+        <input
+          type="number"
+          id="downPayment"
+          placeholder="Enter down payment"
+        />
+
+        <label>Payment Period (Months)</label>
+        <select id="months">
+          <option value="6">6 Months</option>
+          <option value="12">12 Months</option>
+          <option value="24">24 Months</option>
+          <option value="36">36 Months</option>
+          <option value="48">48 Months</option>
+        </select>
+
+        <button type="button" onclick="calculatePayment()">
+          Calculate Payment
+        </button>
+        <div id="paymentResult">Your payment details will appear here.</div>
+      </div>
+    </section>
+
+    <!-- VIRTUAL SHOWROOM -->
+
+    <section class="virtual-showroom" id="showroom">
+      <div class="showroom-overlay">
+        <span class="showroom-tag">WELCOME TO AUTORA</span>
+        <h1>ENTER THE WORLD<br />OF <span>LUXURY</span></h1>
+        <p>
+          Discover extraordinary automobiles. Experience luxury, power and
+          elegance all in one place.
+        </p>
+        <a href="#showroom-cars" class="showroom-btn">EXPLORE THE COLLECTION</a>
+      </div>
+    </section>
+
+    <section class="showroom-collection" id="showroom-cars">
+      <div class="collection-heading">
+        <span>THE AUTORA EXPERIENCE</span>
+        <h2>OUR EXCLUSIVE COLLECTION</h2>
+        <p>Where luxury meets perfection.</p>
+      </div>
+
+      <div class="luxury-cars">
+        <div class="luxury-car">
+          <img src="showroom1.avif" alt="Lexus" />
+          <div class="car-info">
+            <h3>LEXUS</h3>
+            <p>Elegance. Comfort. Innovation.</p>
+            <a href="#contact">DISCOVER MORE ↗️</a>
+          </div>
+        </div>
+
+        <div class="luxury-car">
+          <img src="showroom2.webp" alt="Rolls Royce" />
+          <div class="car-info">
+            <h3>ROLLS-ROYCE</h3>
+            <p>The ultimate expression of luxury.</p>
+            <a href="#contact">DISCOVER MORE ↗️</a>
+          </div>
+        </div>
+
+        <div class="luxury-car">
+          <img src="showroom4.avif" alt="Ferrari" />
+          <div class="car-info">
+            <h3>FERRARI</h3>
+            <p>Performance without limits.</p>
+            <a href="#contact">DISCOVER MORE ↗️</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="showroom-footer">
+        <h2>YOUR DREAM CAR AWAITS</h2>
+        <p>Experience the extraordinary with AUTORA.</p>
+        <a href="#contact">CONTACT OUR TEAM</a>
+      </div>
+    </section>
+
+    <!-- HANDOVER -->
+
+    <section id="handover">
+      <div class="section-heading">
+        <small>THE AUTORA EXPERIENCE</small>
+        <h2>Making Dreams Come True</h2>
+        <div class="line"></div>
+        <p>Every vehicle delivery is a special moment.</p>
+      </div>
+
+      <div class="handover-grid">
+        <div class="handover-card">
+          <img src="furihii.jpeg" alt="Car handover" />
+          <div>
+            <h3>Customer Handover</h3>
+            <p>We proudly hand over the keys to our valued customers.</p>
+          </div>
+        </div>
+
+        <div class="handover-card">
+          <img src="heshiiskii.jpeg" alt="Signing agreement" />
+          <div>
+            <h3>Official Agreement</h3>
+            <p>
+              Our team completes the necessary vehicle purchase documentation.
+            </p>
+          </div>
+        </div>
+
+        <div class="handover-card">
+          <img src="sawirkii weyna.jpeg" alt="Autora Car Team" />
+          <div>
+            <h3>Autora Car Team</h3>
+            <p>
+              Meat Our Professional team, dedicated to providing trusted car
+              sales and quality services
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT AUTORA -->
+
+    <section class="about-section" id="about">
+      <div class="about-container">
+        <div class="about-image">
+          <img src="about1.avif" alt="AUTORA Luxury Showroom" />
+          <div class="image-label">
+            <h3>AUTORA</h3>
+            <p>THE ART OF LUXURY DRIVING</p>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="about-tag">ABOUT AUTORA</span>
+          <h2>Where Luxury Meets <span>Excellence</span></h2>
+
+          <p>
+            AUTORA is a premium automotive brand dedicated to bringing the
+            world's finest luxury vehicles closer to those who appreciate
+            quality, performance and style.
+          </p>
+
+          <p>
+            We offer a carefully selected collection of prestigious automobiles,
+            combining exceptional craftsmanship, advanced technology and
+            timeless design.
+          </p>
+
+          <p>
+            Our mission is to make every customer's car-buying experience
+            simple, transparent and extraordinary. At AUTORA, we believe that
+            driving should be more than transportation — it should be an
+            experience.
+          </p>
+
+          <div class="about-features">
+            <div>
+              <h3>01</h3>
+              <p>Premium Vehicles</p>
+            </div>
+            <div>
+              <h3>02</h3>
+              <p>Trusted Service</p>
+            </div>
+            <div>
+              <h3>03</h3>
+              <p>Luxury Experience</p>
+            </div>
+          </div>
+
+          <a href="#cars" class="about-btn">Discover Our Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+
+    <section id="team">
+      <div class="section-heading">
+        <small>MEET THE PEOPLE BEHIND AUTORA</small>
+        <h2>Our Team</h2>
+        <div class="line"></div>
+        <p>The students behind this automotive project.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="hodandream.jpeg" alt="Hodan" />
+          <h3>Hodan Ali Abdirahmaan</h3>
+          <p>Project Team Member</p>
+        </div>
+
+        <div class="team-card">
+          <img src="sumi dream.jpeg" alt="Sumia" />
+          <h3>Sumia Ibrahim Omer</h3>
+          <p>Project Team Member</p>
+        </div>
+
+        <div class="team-card">
+          <img src="nimo dream.jpeg" alt="Nimo" />
+          <h3>Nimo Abdillahi Yousuf</h3>
+          <p>Project Team Member</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+
+    <section class="testimonials" id="reviews">
+      <h2>What Our Clients Say</h2>
+      <p>Trusted experiences from our valued customers.</p>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <h3>★★★★★</h3>
+          <p>Excellent service and beautiful cars. A wonderful experience!</p>
+          <h4>Happy Customer</h4>
+        </div>
+
+        <div class="review-card">
+          <h3>★★★★★</h3>
+          <p>Professional team and smooth car buying experience.</p>
+          <h4>Satisfied Client</h4>
+        </div>
+
+        <div class="review-card">
+          <h3>★★★★★</h3>
+          <p>AUTORA made finding my dream car easy.</p>
+          <h4>Valued Customer</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US -->
+
+    <section class="contact-section" id="contact">
+      <div class="contact-heading">
+        <small>WE ARE HERE FOR YOU</small>
+        <h2>CONTACT US</h2>
+        <div class="contact-line"></div>
+        <p>
+          Experience luxury with Autora. Contact us today and let us help you
+          find your perfect driving experience.
+        </p>
+      </div>
+
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>Get In Touch</h3>
+
+          <p class="contact-description">
+            Have questions or need assistance? Our team is ready to help you.
+            Reach out to us anytime.
+          </p>
+
+          <div class="contact-item">
+            <span>📞</span>
+            <div>
+              <h4>Phone Number</h4>
+              <p>+252 63 123 456 7</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span>✉️</span>
+            <div>
+              <h4>Email Address</h4>
+              <p>hodsumnim@autoro.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span>📍</span>
+            <div>
+              <h4>Our Location</h4>
+              <p>Hargeisa, Somaliland</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span>🕒</span>
+            <div>
+              <h4>Opening Hours</h4>
+              <p>Saturday - Thursday</p>
+              <p>8:00 AM - 12:00 AM</p>
+            </div>
+          </div>
+
+          <a
+            href="https://wa.me/252631234567"
+            class="whatsapp-btn"
+            target="_blank"
+          >
+            CHAT ON WHATSAPP
+          </a>
+        </div>
+
+        <!-- CONTACT FORM -->
+
+        <div class="contact-form">
+          <h3>Send Us A Message</h3>
+
+          <form id="contactForm">
+            <input
+              type="text"
+              id="contactName"
+              placeholder="Your Full Name"
+              required
+            />
+            <input
+              type="email"
+              id="contactEmail"
+              placeholder="Your Email Address"
+              required
+            />
+            <input
+              type="text"
+              id="contactSubject"
+              placeholder="Subject"
+              required
+            />
+            <textarea
+              id="contactMessage"
+              placeholder="Write Your Message..."
+              rows="5"
+              required
+            ></textarea>
+            <button type="submit">SEND MESSAGE →</button>
+          </form>
+
+          <p id="formMessage"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <h2>AUTORA</h2>
+      <p>Luxury Automotive Experience</p>
+      <p>©️ 2026 AUTORA Motors. All Rights Reserved.</p>
+    </footer>
+
+    <!-- AUTORA LOGIN POPUP -->
+
+    <div class="login-overlay" id="login">
+      <div class="login-box">
+        <button class="close-login" onclick="closeLogin()">×</button>
+
+        <h2>AUTO<span>RA</span></h2>
+        <h3>Welcome Back</h3>
+        <p>Login to your AUTORA account</p>
+
+        <form onsubmit="loginUser(event)">
+          <label>Email Address</label>
+          <input type="email" placeholder="Enter your email" required />
+
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password" required />
+
+          <button type="submit" class="login-submit">LOG IN</button>
+        </form>
+
+        <p class="signup-text">
+          Don't have an account?
+          <a href="#signup">Sign Up</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- CAR DETAILS MODAL -->
+
+    <div class="modal" id="carModal" onclick="closeOutside(event)">
+      <div class="modal-content">
+        <button class="close" onclick="closeModal()">×</button>
+
+        <img id="modalImage" src="" alt="Selected car" />
+        <h2 id="modalName"></h2>
+        <p id="modalBrand"></p>
+        <p id="modalModel"></p>
+        <p id="modalEngine"></p>
+        <p id="modalPower"></p>
+        <p id="modalYear"></p>
+        <p id="modalDescription"></p>
+
+        <div class="modal-price" id="modalPrice"></div>
+
+        <a href="#contact" class="gold-btn" onclick="closeModal()">
+          CONTACT TO BUY
+        </a>
+      </div>
+    </div>
+
+    <script>
+      // VEHICLE INFORMATION
+
+      const cars = [
+        {
+          name: "Mercedes-Benz G63 AMG",
+          brand: "Mercedes",
+          model: "G-Class W465",
+          year: "2025",
+          engine: "4.0L V8 Biturbo",
+          power: "577 HP",
+          price: 180000,
+          image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6",
+          description:
+            "A powerful luxury SUV combining iconic design and outstanding performance.",
+        },
+        {
+          name: "Mercedes-Benz S-Class",
+          brand: "Mercedes",
+          model: "S 580",
+          year: "2025",
+          engine: "4.0L V8 Biturbo",
+          power: "496 HP",
+          price: 125000,
+          image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8",
+          description:
+            "A premium sedan offering exceptional comfort and advanced technology.",
+        },
+        {
+          name: "BMW M4 Competition",
+          brand: "BMW",
+          model: "M4 Competition",
+          year: "2025",
+          engine: "3.0L Twin Turbo Inline-6",
+          power: "503 HP",
+          price: 95000,
+          image: "https://images.unsplash.com/photo-1555215695-3004980ad54e",
+          description:
+            "A high-performance sports coupe built for speed and precision.",
+        },
+        {
+          name: "BMW X7",
+          brand: "BMW",
+          model: "X7 M60i",
+          year: "2025",
+          engine: "4.4L V8 Twin Turbo",
+          power: "523 HP",
+          price: 115000,
+          image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b",
+          description:
+            "A luxurious full-size SUV with advanced comfort and spacious design.",
+        },
+        {
+          name: "Porsche 911 Carrera",
+          brand: "Porsche",
+          model: "911 Carrera",
+          year: "2025",
+          engine: "3.0L Twin Turbo Flat-6",
+          power: "388 HP",
+          price: 125000,
+          image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+          description:
+            "An iconic sports car combining timeless design and thrilling performance.",
+        },
+        {
+          name: "Porsche Cayenne",
+          brand: "Porsche",
+          model: "Cayenne S",
+          year: "2025",
+          engine: "4.0L V8 Twin Turbo",
+          power: "468 HP",
+          price: 105000,
+          image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c",
+          description:
+            "A premium SUV with sports-car performance and everyday practicality.",
+        },
+        {
+          name: "Lamborghini Huracan",
+          brand: "Lamborghini",
+          model: "Huracan EVO",
+          year: "2024",
+          engine: "5.2L V10",
+          power: "631 HP",
+          price: 250000,
+          image:
+            "https://cdn.dealeraccelerate.com/pinnacle/1/269/17463/790x1024/2020-lamborghini-huracan-evo-spyder-awd",
+          description:
+            "An extraordinary supercar delivering unmistakable Italian performance.",
+        },
+        {
+          name: "Lamborghini Urus",
+          brand: "Lamborghini",
+          model: "Urus S",
+          year: "2025",
+          engine: "4.0L V8 Twin Turbo",
+          power: "657 HP",
+          price: 240000,
+          image: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a",
+          description:
+            "A super SUV combining luxury, power and striking design.",
+        },
+      ];
+
+      const carGrid = document.getElementById("carGrid");
+      const offerGrid = document.getElementById("offerGrid");
+
+      function formatPrice(price) {
+        return "$" + price.toLocaleString("en-US");
+      }
+
+      // DISPLAY CARS
+
+      function displayCars(list, container, isOffer = false) {
+        container.innerHTML = "";
+
+        list.forEach((car) => {
+          const discounted = Math.round(car.price * 0.8);
+
+          container.innerHTML += `
+      <div class="car-card">
+        <img src="${car.image}" alt="${car.name}">
+        <div class="car-info">
+          <small>${car.brand.toUpperCase()}</small>
+          <h3>${car.name}</h3>
+          <p>${car.year} | ${car.engine}</p>
+
+          <div class="price">
+            ${
+              isOffer
+                ? `<span class="old-price">${formatPrice(car.price)}</span>
+                   ${formatPrice(discounted)}`
+                : formatPrice(car.price)
+            }
+          </div>
+
+          ${isOffer ? "<small>20% SPECIAL DISCOUNT</small><br><br>" : ""}
+
+          <button class="card-btn" onclick="showDetails('${car.name}')">
+            VIEW DETAILS
+          </button>
+        </div>
+      </div>
+    `;
+        });
+      }
+
+      // FILTER BRANDS
+
+      function filterCars(brand, button) {
+        const filtered =
+          brand === "All" ? cars : cars.filter((car) => car.brand === brand);
+
+        displayCars(filtered, carGrid);
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        if (button) {
+          button.classList.add("active");
+        }
+
+        document.getElementById("cars").scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      // CAR DETAILS
+
+      function showDetails(name) {
+        const car = cars.find((item) => item.name === name);
+
+        if (!car) return;
+
+        document.getElementById("modalImage").src = car.image;
+        document.getElementById("modalName").textContent = car.name;
+        document.getElementById("modalBrand").textContent =
+          "Brand: " + car.brand;
+        document.getElementById("modalModel").textContent =
+          "Model: " + car.model;
+        document.getElementById("modalEngine").textContent =
+          "Engine: " + car.engine;
+        document.getElementById("modalPower").textContent =
+          "Horsepower: " + car.power;
+        document.getElementById("modalYear").textContent = "Year: " + car.year;
+        document.getElementById("modalDescription").textContent =
+          car.description;
+        document.getElementById("modalPrice").textContent =
+          "Price: " + formatPrice(car.price);
+
+        document.getElementById("carModal").style.display = "flex";
+      }
+
+      function closeModal() {
+        document.getElementById("carModal").style.display = "none";
+      }
+
+      function closeOutside(event) {
+        if (event.target.id === "carModal") {
+          closeModal();
+        }
+      }
+
+      // SPECIAL OFFERS
+
+      displayCars(cars, offerGrid, true);
+
+      // INITIAL CARS
+
+      displayCars(cars, carGrid);
+
+      // CONTACT FORM
+
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("contactName").value;
+          const message = document.getElementById("formMessage");
+
+          message.textContent =
+            "Thank you " + name + "! Your message has been received.";
+
+          this.reset();
+        });
+
+      // PAYMENT CALCULATOR
+
+      function calculatePayment() {
+        const brand = document.getElementById("carBrand").value;
+        const price = Number(document.getElementById("carPrice").value);
+        const down = Number(document.getElementById("downPayment").value);
+        const months = Number(document.getElementById("months").value);
+
+        const result = document.getElementById("paymentResult");
+
+        if (!brand || price <= 0 || down < 0 || down >= price) {
+          result.innerHTML = "Please enter valid details!";
+          return;
+        }
+
+        const balance = price - down;
+        const monthly = balance / months;
+
+        result.innerHTML = `
+    <h3>Payment Result</h3>
+    <p>Car Brand: ${brand}</p>
+    <p>Remaining Balance: $${balance.toFixed(2)}</p>
+    <p>Monthly Payment: $${monthly.toFixed(2)}</p>
+  `;
+      }
+
+      // LOGIN POPUP
+
+      const loginBox = document.getElementById("login");
+
+      document
+        .querySelector(".login-btn")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          loginBox.classList.add("active");
+        });
+
+      function closeLogin() {
+        loginBox.classList.remove("active");
+      }
+
+      loginBox.addEventListener("click", function (e) {
+        if (e.target === loginBox) {
+          closeLogin();
+        }
+      });
+
+      function loginUser(event) {
+        event.preventDefault();
+        alert("Welcome to AUTORA!");
+      }
+    </script>
+  </body>
+</html>
